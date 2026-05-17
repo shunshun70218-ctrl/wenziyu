@@ -1,0 +1,29 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    # Every day at 02:00 UTC (10:00 Asia/Taipei). Avoids the :00 spike.
+    - cron: "7 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_URL: https://ttupqgehhamfontewrfe.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_JyWvmNLe_3i41OAT9SRgUg_ZsTz2BJA
+    steps:
+      - name: Ping Supabase REST endpoint
+        run: |
+          set -euo pipefail
+          response=$(curl --fail --silent --show-error --max-time 15 \
+            -w "\nHTTP %{http_code}\n" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/rest/v1/vocabulary?select=id&limit=1")
+          echo "Response: $response"
+          echo "✅ Supabase keepalive ping succeeded at $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
