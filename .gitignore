@@ -1,0 +1,6 @@
+.DS_Store
+.icloud
+Icon?
+node_modules/
+.vercel/
+.vscode/

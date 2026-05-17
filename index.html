@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文字語 · 共筆字典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-glyph" id="brandGlyph" aria-hidden="true"></div>
+      <div>
+        <h1>文字語</h1>
+        <p class="tag">輸入詞彙 → 加入共筆字典 → 化為符文</p>
+      </div>
+    </div>
+    <div class="qr-wrap">
+      <div id="qr" class="qr" title="掃 QR Code 一起加入"></div>
+      <a id="pageUrl" class="page-url" target="_blank" rel="noopener"></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="composer">
+      <form id="addForm" autocomplete="off">
+        <input
+          id="wordInput"
+          type="text"
+          maxlength="100"
+          placeholder="輸入一個詞彙(例如:朝霧)"
+          required
+        />
+        <button type="submit" id="addBtn">加入字典</button>
+      </form>
+      <div class="controls">
+        <button id="toggleBtn" type="button" class="toggle" aria-pressed="true">
+          <span class="dot"></span>
+          <span class="label">顯示文字語</span>
+        </button>
+        <span id="status" class="status">連線中…</span>
+      </div>
+    </section>
+
+    <section class="dictionary">
+      <h2 id="countLabel">字典(0 筆)</h2>
+      <ul id="list" class="list" aria-live="polite"></ul>
+      <p id="empty" class="empty">還沒有人寫下任何詞彙。寫下第一個吧 ✦</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>資料即時同步於 Supabase · <a href="#" id="footerUrl"></a></p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
